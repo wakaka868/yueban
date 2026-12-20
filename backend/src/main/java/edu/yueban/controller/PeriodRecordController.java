@@ -1,5 +1,7 @@
+
 package edu.yueban.controller;
 
+import edu.yueban.dto.PeriodAnalysisResponse;
 import edu.yueban.dto.PeriodRecordRequest;
 import edu.yueban.entity.PeriodRecord;
 import edu.yueban.service.PeriodRecordService;
@@ -18,20 +20,29 @@ public class PeriodRecordController {
         this.service = service;
     }
 
+    // 查询全部经期记录
     @GetMapping
     public List<PeriodRecord> list() {
         return service.list();
     }
 
+    // 新增经期记录
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public PeriodRecord create(@Valid @RequestBody PeriodRecordRequest request) {
         return service.create(request);
     }
 
+    // 删除经期记录
     @DeleteMapping("/{id}")
     public Map<String, String> delete(@PathVariable Long id) {
         service.delete(id);
         return Map.of("message", "删除成功");
+    }
+
+    // 查询经期周期分析和预测结果
+    @GetMapping("/analysis")
+    public PeriodAnalysisResponse analysis() {
+        return service.analyze();
     }
 }

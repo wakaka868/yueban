@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.yueban.mapper.WellbeingRecordMapper">
+    <resultMap id="WellbeingRecordMap" type="edu.yueban.entity.WellbeingRecord">
+        <id property="id" column="id"/>
+        <result property="recordDate" column="record_date"/>
+        <result property="painLevel" column="pain_level"/>
+        <result property="headacheLevel" column="headache_level"/>
+        <result property="fatigueLevel" column="fatigue_level"/>
+        <result property="mood" column="mood"/>
+        <result property="sleepHours" column="sleep_hours"/>
+        <result property="exerciseMinutes" column="exercise_minutes"/>
+        <result property="note" column="note"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+    <sql id="columns">
+        id, record_date, pain_level, headache_level, fatigue_level,
+        mood, sleep_hours, exercise_minutes, note, created_at
+    </sql>
+    <select id="findAll" resultMap="WellbeingRecordMap">
+        SELECT <include refid="columns"/> FROM wellbeing_record
+        ORDER BY record_date DESC, id DESC
+    </select>
+    <insert id="insert" parameterType="edu.yueban.entity.WellbeingRecord"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO wellbeing_record
+        (record_date, pain_level, headache_level, fatigue_level, mood,
+         sleep_hours, exercise_minutes, note)
+        VALUES
+        (#{recordDate}, #{painLevel}, #{headacheLevel}, #{fatigueLevel}, #{mood},
+         #{sleepHours}, #{exerciseMinutes}, #{note})
+    </insert>
+    <delete id="deleteById">DELETE FROM wellbeing_record WHERE id = #{id}</delete>
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM wellbeing_record
+    </select>
+    <select id="findLatest" resultMap="WellbeingRecordMap">
+        SELECT <include refid="columns"/> FROM wellbeing_record
+        ORDER BY record_date DESC, id DESC LIMIT 1
+    </select>
+</mapper>
