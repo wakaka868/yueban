@@ -17,3 +17,6 @@ export const getWellbeingRecords = () => api.get('/wellbeing-records')
 export const addWellbeingRecord = (payload) => api.post('/wellbeing-records', payload)
 export const removeWellbeingRecord = (id) => api.delete(`/wellbeing-records/${id}`)
 export const getWellbeingSummary = () => api.get('/wellbeing-records/summary')
+
+// 后端与数据库连通性检测
+export const checkHealth = () => api.get('/system/health')

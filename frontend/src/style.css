@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
 
 :root {
@@ -792,3 +791,275 @@ footer {
     font-size: 15px;
   }
 }
+
+
+/* 动态月相：形状随经期周期阶段切换，属于界面示意而非真实月相 */
+.orbital-art {
+  width: 250px;
+  height: 235px;
+  margin-right: 7%;
+  flex: 0 0 250px;
+}
+
+.orbital-ring {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.orbital-core {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  transition: background .35s ease, box-shadow .35s ease;
+}
+
+.orbital-core::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #ead8d3;
+  transition: transform .35s ease, clip-path .35s ease;
+}
+
+.orbital-core > span {
+  position: relative;
+  z-index: 1;
+}
+
+.orbital-core.moon-full::before {
+  display: none;
+}
+
+.orbital-core.moon-waxing::before {
+  transform: translateX(-42%);
+}
+
+.orbital-core.moon-half::before {
+  border-radius: 0 100% 100% 0;
+  left: 50%;
+  right: 0;
+  width: 50%;
+  transform: none;
+}
+
+.orbital-core.moon-waning::before {
+  transform: translateX(42%);
+}
+
+.orbital-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 250px;
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.orbital-caption strong {
+  color: #92575f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.orbital-caption span {
+  color: #886e6b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .orbital-art {
+    margin-right: 0;
+    transform: scale(.8);
+  }
+}
+
+@media (max-width: 560px) {
+  .orbital-art {
+    width: 115px;
+    height: 150px;
+    flex-basis: 115px;
+    transform: scale(.58);
+    transform-origin: center right;
+    margin-left: -25px;
+  }
+
+  .orbital-caption {
+    width: 220px;
+    bottom: -5px;
+  }
+}
+
+
+/* 独立页面与导航交互 */
+.nav-item { transition: background .18s ease, color .18s ease, transform .18s ease; }
+.nav-item:hover { background: #fffaf7; color: #8d515b; transform: translateX(2px); }
+.extra-page { margin-top: 24px; padding: 30px; min-height: 360px; }
+.page-intro { color: #82736f; line-height: 1.9; margin: 0 0 22px; }
+.calendar-records { display: grid; gap: 12px; }
+.calendar-record { display: flex; align-items: center; gap: 22px; padding: 17px 18px; border: 1px solid #efe3df; border-radius: 13px; background: #fffdfc; }
+.calendar-date { min-width: 145px; display: grid; gap: 5px; }
+.calendar-date strong { color: #8d5960; font-size: 17px; }
+.calendar-date span, .calendar-record p { color: #93817d; font-size: 12px; }
+.calendar-record p { margin: 6px 0 0; }
+.calendar-prediction { margin-top: 22px; padding: 20px; border-radius: 14px; background: #f8efec; display: grid; gap: 7px; color: #826b67; }
+.calendar-prediction strong { font-size: 26px; color: #985f68; }
+.calendar-prediction small { color: #9a8580; }
+.about-lead { color: #925f66; font-size: 20px; font-weight: 700; margin: 8px 0 12px; }
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
+.about-grid article { background: #fffaf7; border: 1px solid #f0e3df; border-radius: 13px; padding: 20px; }
+.about-grid article strong { color: #79585a; }
+.about-grid article p { color: #82736f; font-size: 13px; line-height: 1.8; margin: 9px 0 0; }
+@media (max-width: 760px) {
+  .app-shell { display: block; }
+  .sidebar { position: relative; height: auto; min-height: 0; padding: 18px; }
+  .side-caption { margin: 7px 0 15px 47px; }
+  .sidebar nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 5px; }
+  .nav-item { white-space: nowrap; padding: 10px 12px; }
+  .privacy-note, .side-bottom { display: none; }
+  .main-content { padding: 20px 15px; }
+  .extra-page { padding: 20px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .calendar-record { align-items: flex-start; gap: 12px; flex-direction: column; }
+}
+
+/* 功能增强：日历、筛选、数据导出与趋势摘要 */
+.records-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+.records-tools input,.records-tools select{min-height:40px;border:1px solid #eadbd7;border-radius:10px;padding:8px 12px;background:#fffdfc;color:#665451;font:inherit}
+.records-tools input{flex:1;min-width:180px}
+.soft-button,.text-button{border:1px solid #eadbd7;border-radius:10px;background:#fffaf7;color:#865d61;padding:9px 13px;cursor:pointer;font:inherit;transition:.18s}
+.soft-button:hover,.text-button:hover{background:#f5e7e3;border-color:#d9b8b4}
+.text-button{border:0;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.tool-count{color:#9a8580;font-size:12px;margin-left:auto}
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(245px,.75fr);gap:22px;align-items:stretch}
+.calendar-main,.calendar-detail{border:1px solid #efe3df;border-radius:15px;background:#fffdfc;padding:18px}
+.calendar-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.calendar-toolbar strong{font-size:18px;color:#76575a;margin:0 auto}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-week{margin-bottom:8px;text-align:center;color:#a28e89;font-size:12px}
+.calendar-week span{padding:8px 0}
+.calendar-cell{position:relative;min-height:62px;border:1px solid transparent;border-radius:11px;background:#fffaf8;color:#6e5b57;display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:column;cursor:pointer;font:inherit}
+.calendar-cell:hover{border-color:#d9b8b4;background:#fbf0ed}
+.calendar-cell.outside-month{opacity:.35;background:transparent}
+.calendar-cell.is-today{outline:1px solid #b77e84;outline-offset:-2px}
+.calendar-cell.is-selected{background:#f2dfdc;border-color:#c58d91;color:#824f57;font-weight:700}
+.calendar-cell.is-period{background:#f0d9d7;color:#8c5058}
+.calendar-cell.is-predicted{background:#f6eee2;color:#98774b}
+.calendar-cell i{font-style:normal;font-size:10px;line-height:1}
+.calendar-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;color:#8d7a75;font-size:12px}
+.calendar-legend span{display:flex;align-items:center;gap:7px}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.period-dot{background:#c88e92}.predict-dot{background:#d9bc8e}.today-dot{border:1px solid #a86d76}
+.calendar-detail{background:#fbf4f1;display:flex;flex-direction:column;gap:12px}
+.calendar-detail h4{font-size:20px;color:#76575a;margin:0 0 4px}
+.detail-block{padding:13px;background:#fffaf8;border:1px solid #efe3df;border-radius:11px}
+.detail-block strong{font-size:13px;color:#79585a}.detail-block p{font-size:12px;line-height:1.7;color:#776661;margin:7px 0}.detail-block small{font-size:11px;color:#9a8580;line-height:1.6}
+.calendar-detail .text-link{font-size:12px;margin-top:2px}
+.wellbeing-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.wellbeing-metrics article{background:#fbf2ef;border:1px solid #f0e2de;border-radius:12px;padding:14px;display:grid;gap:8px}
+.wellbeing-metrics span{font-size:11px;color:#917d78}.wellbeing-metrics strong{font-size:19px;color:#875e64}
+@media(max-width:900px){.calendar-layout{grid-template-columns:1fr}.wellbeing-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.calendar-cell{min-height:46px}.calendar-main{padding:10px}.calendar-toolbar{gap:6px}.calendar-toolbar strong{width:100%;text-align:center;order:-1}.calendar-toolbar button{font-size:11px;padding:7px}.wellbeing-metrics{grid-template-columns:1fr 1fr}.tool-count{width:100%;margin-left:0}}
+.overview-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.overview-card{padding:20px;min-height:190px}
+.mini-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#806b67;font-size:13px;margin-bottom:18px}
+.mini-card-head a{font-size:11px;color:#a36f75;text-decoration:none}
+.overview-cycle strong,.overview-big{font-size:23px;color:#865d64}
+.overview-cycle p,.overview-card p{font-size:12px;color:#8f7c77;line-height:1.7;margin:7px 0}
+.overview-cycle small,.overview-card small{font-size:11px;color:#a18e88}
+.inline-action{display:inline-block;margin-top:15px;text-decoration:none;font-size:12px}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quick-actions a{padding:12px 10px;border-radius:10px;background:#fbf2ef;color:#805d60;font-size:12px;text-decoration:none}
+.quick-actions a:hover{background:#f3e4e0}
+.cycle-chart{margin:20px 0;padding:18px;border:1px solid #f0e4e0;border-radius:13px;background:#fffdfc}
+.chart-heading{display:flex;justify-content:space-between;gap:8px;color:#795d5c;font-size:12px}
+.chart-heading span{color:#a18e88;font-size:11px}
+.cycle-bars{height:145px;display:flex;align-items:flex-end;gap:12px;padding:15px 5px 0;overflow-x:auto}
+.cycle-bar-item{height:100%;min-width:38px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;color:#9a7779;font-size:10px}
+.cycle-bar-item i{display:block;width:22px;min-height:12px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#d9aeb0,#b97982)}
+.cycle-bar-item small{white-space:nowrap;color:#a18e88}
+@media(max-width:900px){.overview-extras{grid-template-columns:1fr 1fr}.overview-extras article:last-child{grid-column:1/-1}}
+@media(max-width:560px){.overview-extras{grid-template-columns:1fr}.overview-extras article:last-child{grid-column:auto}.quick-actions{grid-template-columns:1fr 1fr}}
+
+
+/* 全页面功能增强：统计卡片、详情、趋势与说明模块 */
+.form-helper-panel{background:#fbf3ef;border:1px solid #efdfd9;border-radius:12px;padding:16px 18px;margin:0 0 18px}
+.form-helper-panel strong{color:#76575a;font-size:13px}
+.form-helper-panel p{color:#8b7772;font-size:12px;line-height:1.8;margin:7px 0 11px}
+.form-helper-tags,.mood-chip-list{display:flex;flex-wrap:wrap;gap:8px}
+.form-helper-tags span,.mood-chip-list span{background:#fffaf7;border:1px solid #eedfda;color:#986c70;padding:6px 10px;border-radius:20px;font-size:11px}
+.field-hint{font-size:11px;color:#a18d87;line-height:1.6}
+.analysis-extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.analysis-extra-card{padding:16px;border:1px solid #efe4df;background:#fffaf7;border-radius:12px;display:grid;gap:7px}
+.analysis-extra-card span{font-size:11px;color:#9b8983}
+.analysis-extra-card strong{font-size:19px;color:#79585a}
+.analysis-extra-card small{font-size:10px;line-height:1.5;color:#a18d87}
+.insight-note{padding:16px 18px;background:#f8f2ed;border-radius:12px;color:#786762}
+.insight-note strong{font-size:13px;color:#76575a}
+.insight-note p{font-size:12px;line-height:1.8;margin:7px 0 0}
+.record-actions{display:flex;align-items:center;gap:4px}
+.record-expanded{grid-column:1/-1;background:#fbf5f2;border-radius:10px;padding:12px 14px;display:flex;gap:14px;flex-wrap:wrap;color:#806d67;font-size:11px}
+.record-expanded p{width:100%;margin:0;color:#9a8580}
+.calendar-summary-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.calendar-summary-row article{padding:15px 18px;border:1px solid #efe4df;background:#fffaf7;border-radius:12px;display:grid;gap:7px}
+.calendar-summary-row span{font-size:11px;color:#9a8580}
+.calendar-summary-row strong{font-size:17px;color:#805b60}
+.wellbeing-history-heading{align-items:end}
+.trend-range{display:flex;align-items:center;gap:8px;font-size:11px;color:#927e78}
+.trend-range select{border:1px solid #eadbd7;border-radius:8px;padding:7px 9px;background:#fffaf7;color:#76575a}
+.trend-panel{background:#fffaf7;border:1px solid #efe4df;border-radius:13px;padding:18px;margin:12px 0}
+.trend-chart{height:160px;display:flex;align-items:stretch;gap:12px;overflow-x:auto;padding:4px 3px}
+.trend-column{min-width:34px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.trend-bars{height:125px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px;border-bottom:1px solid #e9dcd7}
+.trend-bars i{display:block;width:9px;min-height:4px;border-radius:5px 5px 0 0}
+.pain-bar,.pain-key{background:#c78c91}
+.fatigue-bar,.fatigue-key{background:#d8b99a}
+.trend-column small{font-size:9px;color:#a18d87;white-space:nowrap}
+.trend-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;color:#907d77;font-size:10px}
+.trend-legend span{display:flex;align-items:center;gap:6px}
+.trend-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.trend-hint{margin-left:auto}
+.mood-frequency{padding:15px 0 2px}
+.mood-frequency>strong{display:block;font-size:12px;color:#76575a;margin-bottom:10px}
+.about-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.about-detail-grid article{background:#fffaf7;border:1px solid #efe3df;border-radius:13px;padding:18px;display:grid;gap:8px}
+.about-detail-grid article span{font-size:10px;letter-spacing:1px;color:#b18483}
+.about-detail-grid article strong{font-size:14px;color:#76575a}
+.about-detail-grid article p{font-size:12px;line-height:1.8;color:#887773;margin:0}
+@media(max-width:760px){
+ .analysis-extra-grid,.calendar-summary-row{grid-template-columns:1fr}
+ .about-detail-grid{grid-template-columns:1fr}
+ .record-expanded{gap:8px;flex-direction:column}
+ .wellbeing-history-heading{align-items:flex-start;flex-direction:column}
+ .trend-hint{margin-left:0}
+}
+
+/* 新增功能页面：生活计划、自我照护、知识卡与数据中心 */
+.planner-progress{padding:18px 20px;background:#fbf2ef;border:1px solid #efdfda;border-radius:14px;margin:18px 0;display:grid;gap:12px}
+.planner-progress>div:first-child{display:flex;justify-content:space-between;align-items:center;color:#806267;font-size:13px}.planner-progress span{font-size:11px;color:#a18d87}
+.progress-track{height:9px;background:#eadbd7;border-radius:20px;overflow:hidden}.progress-track i{display:block;height:100%;background:linear-gradient(90deg,#d7a5a5,#aa747c);border-radius:20px;transition:width .2s}
+.planner-add{display:flex;gap:10px;margin:18px 0}.planner-add input,.care-note-label textarea{flex:1;min-width:0;border:1px solid #eadbd7;border-radius:10px;padding:12px;background:#fffdfc;color:#594a47;font:inherit}
+.task-list{display:grid;gap:10px}.task-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border:1px solid #efe4df;border-radius:12px;background:#fffdfb}.task-card label{display:flex;align-items:center;gap:12px;cursor:pointer}.task-card label>input,.care-item>input{accent-color:#b77d83;width:17px;height:17px}.task-card label span,.care-item span{display:grid;gap:5px}.task-card strong,.care-item strong{font-size:13px;color:#76575a}.task-card strong.done{text-decoration:line-through;color:#ad9b95}.task-card small,.care-item small{font-size:11px;color:#a08d87;line-height:1.6}
+.care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}.care-item{display:flex;align-items:flex-start;gap:12px;padding:19px;border:1px solid #efe3df;border-radius:13px;background:#fffaf7;cursor:pointer}.care-note-label{display:grid;gap:9px;color:#76575a;font-size:13px;font-weight:600}.care-note-label textarea{width:100%;resize:vertical}
+.knowledge-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.knowledge-tabs button{border:1px solid #eadbd7;border-radius:24px;background:#fffaf7;color:#896d6d;padding:9px 16px;cursor:pointer}.knowledge-tabs button.chosen{background:#875f66;color:#fff;border-color:#875f66}.knowledge-content{padding:24px;border-radius:14px;background:#fbf3ef;border:1px solid #efdfda;color:#796963;line-height:1.9}.knowledge-content h4{margin:0 0 10px;color:#76575a;font-size:18px}.knowledge-content p{font-size:13px}.knowledge-content ul{padding-left:20px;font-size:12px}
+.data-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.notice.success{background:#eef7ef;color:#52775b;border-color:#d7ead9}
+@media(max-width:650px){.care-grid{grid-template-columns:1fr}.planner-add{flex-direction:column}.task-card{align-items:flex-start}.data-actions>*{width:100%}}
+
+/* 全页面内容补充：生活照护合并页与数据中心 */
+.planner-subheading { margin-top: 34px; padding-top: 24px; border-top: 1px solid #eee1dc; }
+.data-center-block { margin-top: 28px; padding-top: 24px; border-top: 1px solid #eee1dc; }
+.data-summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.data-summary-grid article { min-height: 116px; }
+.data-summary-grid article small { display:block; margin-top:8px; color:#9a8580; font-size:12px; }
+.data-export-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.data-export-grid article { padding:20px; border:1px solid #eee1dc; border-radius:14px; background:#fffdfc; }
+.data-export-grid article strong { color:#644f4c; }
+.data-export-grid article p,.data-footnote { color:#897975; font-size:13px; line-height:1.8; min-height:48px; }
+.data-export-grid .soft-button,.data-export-grid .primary-button { margin-top:8px; }
+@media (max-width: 900px) { .data-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .data-export-grid { grid-template-columns:1fr; } }
+@media (max-width: 520px) { .data-summary-grid { grid-template-columns:1fr; } }
